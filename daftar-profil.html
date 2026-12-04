@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#062b46">
+  <meta name="description" content="Kenalan dengan teman-teman kelas KKS. Buka kartu untuk melihat profil masing-masing.">
+  <title>Teman-teman — KKS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header wrap"><a class="brand" href="index.html"><span class="brand-mark">KKS</span><span>kelas kita.</span></a><nav class="nav-links" aria-label="Navigasi utama"><a href="index.html#tentang">Tentang</a><a class="active" href="daftar-profil.html">Teman-teman</a><a href="index.html#kontak">Kontak</a></nav><a class="button button-small" href="index.html">← Beranda</a></header>
+  <main class="wrap directory">
+    <div class="page-heading reveal"><p class="eyebrow">Kenalan sama kami</p><h1>Orang-orang<br><em>di balik cerita.</em></h1><p class="lead">Setiap teman punya cerita unik. Klik kartu untuk menyelam lebih jauh ke profilnya.</p></div>
+    <div class="directory-tools"><label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Cari nama teman..." aria-label="Cari profil berdasarkan nama"></label><p class="result-count"><span id="count">35</span> teman di kelas</p></div>
+    <div class="profile-grid" id="profiles" aria-live="polite"></div>
+    <p class="empty-state" id="empty" hidden>Belum ada profil yang cocok dengan pencarianmu.</p>
+  </main>
+  <footer class="site-footer wrap"><a class="brand" href="index.html"><span class="brand-mark">KKS</span><span>kelas kita.</span></a><span>Dibuat bareng, dikenang bareng. © <span data-year></span></span></footer>
+  <script src="profiles.js"></script>
+  <script>
+    const grid=document.querySelector('#profiles'),search=document.querySelector('#search');
+    function render(){const profiles=KKS.getProfiles(),query=search.value.trim().toLocaleLowerCase('id');const shown=profiles.map((profile,index)=>({profile,index})).filter(({profile})=>profile.name.toLocaleLowerCase('id').includes(query));grid.replaceChildren();document.querySelector('#count').textContent=shown.length;document.querySelector('#empty').hidden=shown.length!==0;shown.forEach(({profile,index},order)=>{const card=document.createElement('a');card.className='profile-card';card.href=`profil.html?id=${index+1}`;card.style.setProperty('--delay',`${Math.min(order,15)*24}ms`);card.setAttribute('aria-label',`Lihat profil ${profile.name}`);const image=document.createElement('img');image.src=profile.photo;image.alt='';image.loading='lazy';image.onerror=()=>{image.onerror=null;image.src=KKS.avatar(index)};const info=document.createElement('span');info.className='profile-card-info';const name=document.createElement('strong');name.textContent=profile.name;const bio=document.createElement('span');bio.textContent=profile.bio;const link=document.createElement('span');link.className='card-arrow';link.setAttribute('aria-hidden','true');link.textContent='↗';info.append(name,bio);card.append(image,info,link);grid.append(card)});}
+    search.addEventListener('input',render);document.querySelector('[data-year]').textContent=new Date().getFullYear();render();
+  </script>
+</body>
+</html>
